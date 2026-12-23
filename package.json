@@ -1,0 +1,55 @@
+{
+  "name": "fora-de-hora",
+  "version": "0.1.0",
+  "description": "Runs your existing Node test command at awkward moments (leap day, month end, clock changes, other time zones and locales) and lists the tests that change result, with the cause.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guireboko/fora-de-hora.git"
+  },
+  "homepage": "https://github.com/guireboko/fora-de-hora#readme",
+  "bugs": "https://github.com/guireboko/fora-de-hora/issues",
+  "type": "module",
+  "bin": {
+    "fora-de-hora": "dist/cli.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "testing",
+    "timezone",
+    "date",
+    "daylight-saving",
+    "leap-year",
+    "flaky-tests",
+    "vitest",
+    "jest",
+    "mocha",
+    "node-test"
+  ],
+  "devDependencies": {
+    "@sinonjs/fake-timers": "^15.5.0",
+    "@types/node": "^22.20.8",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "mocha": "^12.0.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
