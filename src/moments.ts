@@ -116,7 +116,7 @@ export function knownMoments(now: number, home: string): Moment[] {
       start: toInstant("America/Los_Angeles", { ...today("America/Los_Angeles", now), hour: 21 }),
     },
     { id: "german", title: "German locale", why: "1.234,5 instead of 1,234.5, and 31.1.2027 instead of 1/31/2027.", locale: "de-DE" },
-    { id: "turkish", title: "Turkish locale", why: 'The capital of "i" is "İ" in toLocaleUpperCase().', locale: "tr-TR" },
+    { id: "turkish", title: "Turkish locale", why: '"I" and "i" are different letters, also when a comparison ignores case.', locale: "tr-TR" },
   ];
 }
 

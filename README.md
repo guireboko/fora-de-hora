@@ -56,7 +56,7 @@ npx fora-de-hora at leap-day -- npx vitest run src/billing.test.ts
 | `india` | today, 04:30 in India | UTC is still on the previous day |
 | `los-angeles` | today, 21:00 in Los Angeles | UTC is already on the next day |
 | `german` | now, German locale | `1.234,5` and `31.1.2027` |
-| `turkish` | now, Turkish locale (only with `--only`) | `"i".toLocaleUpperCase()` is `İ` |
+| `turkish` | now, Turkish locale (only with `--only`) | `I` and `i` are different letters, also when `localeCompare` ignores case |
 
 Dates are the next ones after today. `npx fora-de-hora list` shows them.
 

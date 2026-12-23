@@ -160,8 +160,7 @@ function install(realm: typeof globalThis, offset: number, locale: string | null
     for (const key of ["toLocaleString", "toLocaleDateString", "toLocaleTimeString"]) wrap(RealDate.prototype, key, first);
     wrap(realm.Number.prototype, "toLocaleString", first);
     wrap(realm.BigInt.prototype, "toLocaleString", first);
-    wrap(realm.String.prototype, "toLocaleUpperCase", first);
-    wrap(realm.String.prototype, "toLocaleLowerCase", first);
+    // toLocaleUpperCase() and toLocaleLowerCase() stay as they are: without an argument, Node ignores the locale there.
     wrap(realm.String.prototype, "localeCompare", (target, self, args) =>
       Reflect.apply(target, self, args[1] === undefined ? [args[0], locale, ...args.slice(2)] : args),
     );

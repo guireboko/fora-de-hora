@@ -25,8 +25,12 @@ describe("locale", () => {
     expect(print("de-DE", "(1234.5).toLocaleString()")).toBe("1.234,5");
     expect(print("de-DE", "new Intl.NumberFormat().format(1234.5)")).toBe("1.234,5");
     expect(print("de-DE", "new Date(2020,0,31).toLocaleDateString()")).toBe("31.1.2020");
-    expect(print("tr-TR", "'i'.toLocaleUpperCase()")).toBe("İ");
+    expect(print("tr-TR", "'I'.localeCompare('i', undefined, { sensitivity: 'base' }) !== 0")).toBe("true");
     expect(print("de-DE", "require('vm').runInNewContext('(1234.5).toLocaleString()')")).toBe("1.234,5");
+  });
+
+  it("copies Node, which ignores the locale here", () => {
+    expect(print("tr-TR", "'i'.toLocaleUpperCase()")).toBe("I");
   });
 
   it("leaves an explicit locale alone", () => {
